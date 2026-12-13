@@ -1,0 +1,2 @@
+USE academy_db;
+
