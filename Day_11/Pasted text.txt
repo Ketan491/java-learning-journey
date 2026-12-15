@@ -1,0 +1,210 @@
+Act as an expert Java Developer and JDBC mentor. Build the complete Problem 4 — JDBC Fee Collection Report for my Java Web Development Bootcamp — Day 3 (DB & JDBC).
+
+1. First inspect my existing project
+
+Before writing any code:
+
+- Analyze the complete existing project structure.
+- Read the existing "pom.xml" and Java source files.
+- Identify the existing package names, database connection configuration, MySQL database name, table names, and column names.
+- Check whether the previous exercises have already created "students", "courses", and "fee_payments" tables.
+- Reuse the existing database connection and DAO architecture wherever possible.
+- Do not create duplicate classes, tables, or configurations.
+- Do not overwrite working code unnecessarily.
+
+2. Project requirements
+
+Implement a complete JDBC Fee Collection Report with the following features:
+
+Feature 1: Student-wise Fee Report
+
+Display:
+
+- Student ID
+- Student Name
+- Total Paid
+- Outstanding Balance
+
+Requirements:
+
+- Calculate total payments made by each student using SQL "SUM()".
+- Calculate outstanding balance using course fees minus total payments.
+- Use "LEFT JOIN" so students with zero payments are also displayed.
+- Use "COALESCE()" to handle NULL payment totals.
+- Prevent negative outstanding balances.
+
+Feature 2: Payment Mode-wise Collection Report
+
+Display:
+
+- Payment Mode
+- Total Collection
+
+Requirements:
+
+- Group payments using "GROUP BY payment_mode".
+- Calculate total collection using "SUM(amount_paid)".
+- Display separate totals for UPI, Cash, Online, and other available payment modes.
+
+Feature 3: Search Student Report
+
+- Ask the user to enter a Student ID.
+- Fetch the corresponding student fee report.
+- Use "PreparedStatement" for the search parameter.
+- Display student ID, name, total paid, and outstanding balance.
+- Display a proper message if the student does not exist.
+
+Feature 4: Students with Zero Payments
+
+- Students who have not made any payments must appear in the student-wise report.
+- Their total paid must display as 0.00.
+- Their outstanding balance must display correctly.
+
+3. Java architecture
+
+Follow the existing project architecture. If no suitable structure exists, create:
+
+- "DBConnection.java"
+- "FeeReportDAO.java"
+- "Main.java"
+
+Responsibilities:
+
+DBConnection.java
+
+- Establish MySQL JDBC connection.
+- Reuse existing database credentials and configuration.
+- Do not hardcode new credentials if an existing configuration is available.
+
+FeeReportDAO.java
+
+- Implement "getAllStudentReports()".
+- Implement "getCollectionByMode()".
+- Implement "searchStudentReport(int studentId)".
+- Use PreparedStatement and ResultSet.
+- Use try-with-resources.
+- Handle SQL exceptions appropriately.
+
+Main.java
+
+- Display a console menu:
+  1. Student-wise Fee Report
+  2. Payment Mode Collection Report
+  3. Search Student by ID
+  4. Exit
+- Allow repeated operations until the user selects Exit.
+- Use Scanner for user input.
+- Display reports using properly aligned "System.out.printf()" columns.
+
+4. Coding standards
+
+- Write beginner-friendly Java code suitable for a third-year Computer Engineering student.
+- Use simple classes, methods, loops, and conditional statements.
+- Follow standard Java naming conventions.
+- Use appropriate access modifiers.
+- Avoid unnecessary advanced Java features.
+- Avoid unnecessary frameworks and dependencies.
+- Do not use Spring Boot, Hibernate, or JPA.
+- Use only JDBC and MySQL.
+- Do not add comments in the Java source code.
+- Keep the code clean, readable, and properly formatted.
+- Avoid SQL injection.
+
+5. Database compatibility
+
+Verify the actual schema before writing SQL queries.
+
+Expected logical structure:
+
+"students": student_id, full_name, email, course_id
+
+"courses": course_id, course_name, fee
+
+"fee_payments": payment_id, student_id, amount_paid, payment_mode, payment_date
+
+If the actual column names differ, adapt the Java SQL queries to the existing schema instead of modifying working database tables.
+
+If "fee_payments" does not exist, provide the correct CREATE TABLE statement and ask before making destructive database changes.
+
+Do not delete existing records or recreate existing tables.
+
+6. Maven configuration
+
+- Check whether MySQL Connector/J is already included in "pom.xml".
+- If missing, add the correct MySQL JDBC dependency.
+- Preserve all existing dependencies and Maven configuration.
+- Ensure the project compiles successfully.
+- Use the existing Java version configured in the project.
+
+7. Testing and verification
+
+After implementation:
+
+1. Compile the project.
+2. Fix all compilation errors.
+3. Verify database connectivity.
+4. Verify the student-wise report.
+5. Verify payment-mode-wise collection.
+6. Verify searching using an existing Student ID.
+7. Verify searching using a nonexistent Student ID.
+8. Verify students with zero payments.
+9. Check that the displayed outstanding balance is correct.
+10. Do not claim a test passed unless you actually executed it.
+
+If database access is unavailable, clearly identify the untested database operations.
+
+8. Expected console output
+
+Use an output format similar to:
+
+STUDENT FEE REPORT
+
+Student ID   Student Name       Total Paid     Outstanding
+
+1            Rahul              8000.00        2000.00
+2            Priya              7000.00        3000.00
+3            Amit               4000.00        6000.00
+
+PAYMENT MODE COLLECTION REPORT
+
+Payment Mode         Total Collection
+
+Cash                 5000.00
+Online               13000.00
+UPI                  9000.00
+
+SEARCH STUDENT FEE REPORT
+
+Enter Student ID: 1
+
+Student ID: 1
+Student Name: Rahul
+Total Paid: 8000.00
+Outstanding Balance: 2000.00
+
+The above values are illustrative. Generate actual output using the existing database.
+
+9. Final deliverables
+
+Once implementation is complete:
+
+- Show all created or modified files.
+- Explain the purpose of each file briefly.
+- Show the complete final Java source code.
+- Show the SQL queries used.
+- Show actual sample console output if execution is successful.
+- Provide exact PowerShell commands to compile and run the project from the correct directory.
+- Mention any remaining errors or manual steps honestly.
+
+MOST IMPORTANT INSTRUCTIONS
+
+- Work directly inside my currently opened project.
+- Inspect before modifying.
+- Do not create a separate unrelated project.
+- Do not change existing database records.
+- Do not assume table structures without checking.
+- Do not use fake test results.
+- Do not stop after generating code: implement, compile, and test wherever possible.
+- Keep the implementation simple, beginner-friendly, and suitable for my Java JDBC bootcamp submission.
+
+Start by inspecting the project and then complete the entire task.
