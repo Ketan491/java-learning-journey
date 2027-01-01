@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{secondMemberEmail}}",
+      "password": "{{memberPassword}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('200 second member login', () => pm.response.to.have.status(200));
+      pm.collectionVariables.set('secondMemberToken', pm.response.json().accessToken);
+    language: text/javascript
+order: 13000

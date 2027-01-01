@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/books/{{bookId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Postman Library Test Book Updated",
+      "author": "Test Author",
+      "isbn": "{{bookIsbn}}",
+      "totalCopies": 1
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('200 admin updated book', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 9000

@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/courses/{{courseId}}"
+method: PUT
+headers:
+  Authorization: Bearer {{adminToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "title": "Spring Boot REST API Advanced",
+      "description": "Build secure REST APIs with validation, JWT and MySQL.",
+      "category": "Backend",
+      "durationHours": 35,
+      "price": 3999.0,
+      "published": true
+    }
+order: 5000

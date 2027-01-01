@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/employees"
+method: POST
+headers:
+  Authorization: Bearer {{adminToken}}
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"employeeCode":"PM-{{$timestamp}}","fullName":"Created By Admin","email":"admin-created-{{$timestamp}}@example.com","password":"EmployeePass1!","department":"Engineering","designation":"Developer","joiningDate":"2025-01-10","salary":65000,"role":"EMPLOYEE"}'
+scripts:
+  - type: afterResponse
+    code: pm.test('Admin create succeeds',()=>pm.response.to.have.status(201));
+    language: text/javascript
+order: 9000

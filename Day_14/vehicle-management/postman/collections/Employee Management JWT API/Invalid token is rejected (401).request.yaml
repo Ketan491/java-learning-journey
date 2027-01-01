@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/employees/me"
+method: GET
+headers:
+  Authorization: "{{bearer_token_1bsn}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('Invalid JWT is 401',()=>pm.response.to.have.status(401));
+    language: text/javascript
+order: 6000

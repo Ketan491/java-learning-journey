@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/api/books"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"title":"Forbidden Book","author":"Test","isbn":"9780000000001","totalCopies":1}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{memberToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('403 member cannot use admin API', () => pm.response.to.have.status(403));
+    language: text/javascript
+order: 6000

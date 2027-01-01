@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/employees"
+method: POST
+headers:
+  Authorization: Bearer {{adminToken}}
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"employeeCode":"BAD-{{$timestamp}}","fullName":"Bad Salary","email":"bad-{{$timestamp}}@example.com","password":"EmployeePass1!","department":"QA","designation":"Tester","joiningDate":"2025-01-10","salary":-1,"role":"EMPLOYEE"}'
+scripts:
+  - type: afterResponse
+    code: pm.test('Negative salary rejected',()=>pm.response.to.have.status(400));
+    language: text/javascript
+order: 12000

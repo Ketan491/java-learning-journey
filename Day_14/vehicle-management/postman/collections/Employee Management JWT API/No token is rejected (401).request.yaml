@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/employees/me"
+method: GET
+scripts:
+  - type: afterResponse
+    code: pm.test('Unauthenticated is 401',()=>pm.response.to.have.status(401));
+    language: text/javascript
+order: 5000

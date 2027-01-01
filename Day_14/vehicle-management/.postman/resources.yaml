@@ -1,0 +1,17 @@
+# Use this workspace to collaborate
+workspace:
+  id: 016c2448-e3a3-4602-869d-7ff0b593e6f5
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/Course Management Platform - JWT APIs: 85e77842-08f3-44a6-b7c4-ebefe81c7819
+    ../postman/collections/Library Management JWT API: 43fc2025-15a0-433a-b86e-88f3453fc679
+    ../postman/collections/Employee Management JWT API: 06732d65-53d2-477e-b212-654a5f460186
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

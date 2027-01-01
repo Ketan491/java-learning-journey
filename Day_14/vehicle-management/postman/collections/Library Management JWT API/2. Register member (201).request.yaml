@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "fullName": "Postman Member",
+      "email": "{{memberEmail}}",
+      "password": "{{memberPassword}}"
+    }
+scripts:
+  - type: beforeRequest
+    code: pm.collectionVariables.set('memberEmail', 'member.' + Date.now() + '@example.test');
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('201 member registered', () => pm.response.to.have.status(201));
+      pm.expect(pm.response.json().role).to.eql('MEMBER');
+      pm.expect(pm.response.json()).not.to.have.property('passwordHash');
+    language: text/javascript
+order: 2000

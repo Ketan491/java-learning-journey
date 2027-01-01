@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "fullName": "Aarav Sharma",
+      "email": "aarav@example.com",
+      "password": "Student@123"
+    }
+scripts:
+  - type: afterResponse
+    code: if (pm.response.code === 200 || pm.response.code === 201) { const body = pm.response.json(); if (body.accessToken) pm.collectionVariables.set('token', body.accessToken); }
+    language: text/javascript
+order: 1000

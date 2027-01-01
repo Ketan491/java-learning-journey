@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "fullName": "Second Postman Member",
+      "email": "{{secondMemberEmail}}",
+      "password": "{{memberPassword}}"
+    }
+scripts:
+  - type: beforeRequest
+    code: pm.collectionVariables.set('secondMemberEmail', 'second.' + Date.now() + '@example.test');
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('201 second member registered', () => pm.response.to.have.status(201));
+    language: text/javascript
+order: 12000

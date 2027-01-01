@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/employees/me"
+method: GET
+headers:
+  Authorization: Bearer {{employeeToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Own profile visible',()=>pm.response.to.have.status(200));
+      pm.test('No password field',()=>pm.expect(pm.response.text()).not.to.include('password'));
+      pm.test('Self role is EMPLOYEE',()=>pm.expect(pm.response.json().role).to.eql('EMPLOYEE'));
+    language: text/javascript
+order: 3000

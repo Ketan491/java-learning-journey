@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"email":"{{email}}","password":"MemberPass1!"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Login succeeds (200)',()=>pm.response.to.have.status(200));
+      if(pm.response.code===200)pm.collectionVariables.set('employeeToken',pm.response.json().accessToken);
+    language: text/javascript
+order: 2000

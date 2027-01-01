@@ -1,0 +1,54 @@
+$kind: collection
+description: Step by step tests for registration, JWT role checks, book management and borrowing rules.
+variables:
+  - key: baseUrl
+    value: http://localhost:8081
+    disabled: false
+    secret: false
+  - key: adminEmail
+    value: admin@library.local
+    disabled: false
+    secret: false
+  - key: adminPassword
+    value: LibraryAdmin@2026
+    disabled: false
+    secret: false
+  - key: memberEmail
+    value: ""
+    disabled: false
+    secret: false
+  - key: memberPassword
+    value: Member@1234
+    disabled: false
+    secret: false
+  - key: memberToken
+    value: ""
+    disabled: false
+    secret: false
+  - key: adminToken
+    value: ""
+    disabled: false
+    secret: false
+  - key: secondMemberEmail
+    value: ""
+    disabled: false
+    secret: false
+  - key: secondMemberToken
+    value: ""
+    disabled: false
+    secret: false
+  - key: bookId
+    value: ""
+    disabled: false
+    secret: false
+  - key: bookIsbn
+    value: ""
+    disabled: false
+    secret: false
+  - key: borrowingId
+    value: ""
+    disabled: false
+    secret: false
+  - key: bearer_token_0r1e
+    secret: true
+    disabled: false

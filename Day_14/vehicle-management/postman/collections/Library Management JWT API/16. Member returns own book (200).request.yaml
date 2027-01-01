@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/borrowings/{{borrowingId}}/return"
+method: PATCH
+auth:
+  type: bearer
+  credentials:
+    token: "{{memberToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('200 returned by owner', () => pm.response.to.have.status(200));
+      pm.expect(pm.response.json().status).to.eql('RETURNED');
+    language: text/javascript
+order: 16000

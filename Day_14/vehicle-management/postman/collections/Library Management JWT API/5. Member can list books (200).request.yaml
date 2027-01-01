@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/books"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{memberToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('200 authenticated book list', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 5000

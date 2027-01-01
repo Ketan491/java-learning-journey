@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{memberEmail}}",
+      "password": "{{memberPassword}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('200 member login', () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      pm.expect(body.tokenType).to.eql('Bearer');
+      pm.expect(body.expiresAt).to.exist;
+      pm.collectionVariables.set('memberToken', body.accessToken);
+    language: text/javascript
+order: 4000

@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{baseUrl}}/api/books"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Postman Library Test Book",
+      "author": "Test Author",
+      "isbn": "{{bookIsbn}}",
+      "totalCopies": 1
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: beforeRequest
+    code: pm.collectionVariables.set('bookIsbn', '979' + Date.now().toString().slice(-10));
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('201 admin created book', () => pm.response.to.have.status(201));
+      pm.collectionVariables.set('bookId', pm.response.json().id);
+    language: text/javascript
+order: 8000

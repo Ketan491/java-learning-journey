@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/borrowings/{{bookId}}"
+method: POST
+auth:
+  type: bearer
+  credentials:
+    token: "{{secondMemberToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('409 no copies available', () => pm.response.to.have.status(409));
+    language: text/javascript
+order: 14000

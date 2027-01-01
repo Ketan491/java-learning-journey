@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/borrowings/{{borrowingId}}/return"
+method: PATCH
+auth:
+  type: bearer
+  credentials:
+    token: "{{secondMemberToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('403 borrowing owner is enforced', () => pm.response.to.have.status(403));
+    language: text/javascript
+order: 15000

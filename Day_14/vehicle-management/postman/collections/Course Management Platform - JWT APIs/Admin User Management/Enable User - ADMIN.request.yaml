@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{baseUrl}}/api/admin/users/1/enable"
+method: PATCH
+headers:
+  Authorization: Bearer {{adminToken}}
+order: 2000

@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/employees/{{employeeId}}/deactivate"
+method: PATCH
+headers:
+  Authorization: Bearer {{adminToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Deactivation succeeds',()=>pm.response.to.have.status(200));
+      pm.test('Inactive status returned',()=>pm.expect(pm.response.json().active).to.eql(false));
+    language: text/javascript
+order: 13000

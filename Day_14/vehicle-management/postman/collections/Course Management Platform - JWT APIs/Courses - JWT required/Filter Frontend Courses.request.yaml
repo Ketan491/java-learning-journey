@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/courses?category=Frontend"
+method: GET
+headers:
+  Authorization: Bearer {{token}}
+queryParams:
+  category: Frontend
+order: 3000

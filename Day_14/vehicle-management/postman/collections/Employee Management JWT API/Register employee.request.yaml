@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"fullName":"Postman Employee","email":"employee-{{$timestamp}}@example.com","password":"MemberPass1!"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Employee registered (201)',()=>pm.response.to.have.status(201));
+      if(pm.response.code===201){let e=pm.response.json();pm.collectionVariables.set('email',e.email);pm.collectionVariables.set('employeeId',e.id);}
+    language: text/javascript
+order: 1000
